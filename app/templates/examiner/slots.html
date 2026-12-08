@@ -1,0 +1,32 @@
+{% extends "examiner/base_examiner.html" %}
+{% block title %}My Slots{% endblock %}
+{% block examiner_content %}
+<div class="d-flex justify-content-between mb-4"><h2>My Slots</h2>
+  <a href="{{ url_for('examiner.slot_new') }}" class="btn btn-primary align-self-start">Create Slot</a>
+</div>
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+  <thead><tr><th>Examination</th><th>Date</th><th>Time (UTC)</th><th>Capacity</th><th>Seats Left</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for slot in slots %}
+  {% set allowed, reason = can_modify(slot) %}
+  <tr>
+    <td>{{ slot.examination.name }}</td><td>{{ slot.date.strftime('%d %b %Y') }}</td>
+    <td>{{ slot.start_time.strftime('%H:%M') }} – {{ slot.end_time.strftime('%H:%M') }}</td>
+    <td>{{ slot.max_capacity }}</td><td>{{ slot.available_seats }}</td><td>{{ slot.status }}</td>
+    <td>
+      <a href="{{ url_for('examiner.slot_students', slot_id=slot.id) }}" class="btn btn-sm btn-outline-primary">Students</a>
+      {% if allowed %}
+      <a href="{{ url_for('examiner.slot_edit', slot_id=slot.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+      <form method="POST" action="{{ url_for('examiner.slot_delete', slot_id=slot.id) }}" class="d-inline" onsubmit="return confirm('Remove this slot?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+      </form>
+      {% else %}<small class="d-block text-muted mt-1">{{ reason }}</small>{% endif %}
+    </td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="text-muted">No slots assigned to you.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

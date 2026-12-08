@@ -1,0 +1,51 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if rubric else 'Add' }} Rubric Criterion{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.rubrics', exam_id=exam.id) }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i> Back to Rubrics
+  </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:600px;">
+  <div class="card-header fw-bold bg-info text-white">
+    {{ 'Edit Criterion' if rubric else 'Add Criterion' }} — {{ exam.name }}
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label">Criterion Name <span class="text-danger">*</span></label>
+        <input type="text" name="criterion_name" class="form-control"
+               value="{{ request.form.get('criterion_name', rubric.criterion_name if rubric else '') }}"
+               placeholder="e.g. Code Quality" required maxlength="150">
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Max Marks <span class="text-danger">*</span></label>
+          <input type="number" name="max_marks" class="form-control" step="any" min="0"
+                 value="{{ request.form.get('max_marks', rubric.max_marks if rubric else '') }}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Weightage (%) <span class="text-danger">*</span></label>
+          <input type="number" name="weightage" class="form-control" step="any" min="0" max="100"
+                 value="{{ request.form.get('weightage', rubric.weightage if rubric else '') }}" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3"
+                  placeholder="Optional details about this criterion" maxlength="10000">{{ request.form.get('description', rubric.description if rubric else '') }}</textarea>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-info text-white">
+          {{ 'Update' if rubric else 'Add' }} Criterion
+        </button>
+        <a href="{{ url_for('admin.rubrics', exam_id=exam.id) }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

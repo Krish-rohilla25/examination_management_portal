@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# Admin layout: sidebar on left, page content on right #}
+<div class="row g-0">
+
+  <!-- Sidebar -->
+  <div class="col-md-2 col-lg-2">
+    <div class="d-flex flex-column bg-white border-end shadow-sm vh-sidebar p-3" style="min-height:80vh;">
+      <p class="text-muted small fw-bold text-uppercase mb-2">Admin Panel</p>
+      <ul class="nav flex-column gap-1">
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'admin.dashboard' %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.dashboard') }}">
+            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'course' in request.endpoint %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.courses') }}">
+            <i class="bi bi-book me-1"></i> Courses
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'examination' in request.endpoint %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.examinations') }}">
+            <i class="bi bi-clipboard-check me-1"></i> Examinations
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'admin.examiners' or 'examiner' in request.endpoint %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.examiners') }}">
+            <i class="bi bi-person-workspace me-1"></i> Examiners
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'admin.students' %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.students') }}">
+            <i class="bi bi-mortarboard me-1"></i> Students
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.endpoint == 'admin.slots' or 'slot' in request.endpoint %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.slots') }}">
+            <i class="bi bi-calendar3 me-1"></i> Slots
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if 'booking' in request.endpoint %}active fw-bold text-primary{% else %}text-dark{% endif %}"
+             href="{{ url_for('admin.bookings') }}">
+            <i class="bi bi-bookmark-check me-1"></i> Bookings
+          </a>
+        </li>
+        <li class="nav-item"><a class="nav-link text-dark" href="{{ url_for('admin.history') }}">History</a></li>
+        <li class="nav-item mt-2 border-top pt-2">
+          <a class="nav-link text-dark" href="{{ url_for('admin.search') }}">
+            <i class="bi bi-search me-1"></i> Search
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="col-md-10 col-lg-10 ps-4">
+    {% block admin_content %}{% endblock %}
+  </div>
+
+</div>
+{% endblock %}
+

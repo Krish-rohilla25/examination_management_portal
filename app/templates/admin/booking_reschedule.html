@@ -1,0 +1,57 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Reschedule Booking #{{ booking.id }}{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.bookings') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i> Back to Bookings
+  </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:650px;">
+  <div class="card-header fw-bold bg-warning text-dark">
+    Reschedule Booking #{{ booking.id }}
+  </div>
+  <div class="card-body">
+    <!-- Current booking details -->
+    <div class="mb-3 p-3 bg-light rounded">
+      <p class="mb-1"><strong>Student:</strong> {{ booking.student.username }}</p>
+      <p class="mb-1"><strong>Examination:</strong> {{ booking.slot.examination.name }}</p>
+      <p class="mb-1"><strong>Current Slot:</strong>
+        {{ booking.slot.date.strftime('%d %b %Y') }}
+        {{ booking.slot.start_time.strftime('%H:%M') }} – {{ booking.slot.end_time.strftime('%H:%M') }}
+        (Examiner: {{ booking.slot.examiner.username }})
+      </p>
+    </div>
+
+    {% if available_slots %}
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label fw-bold">Select New Slot</label>
+        {% for slot in available_slots %}
+          <div class="form-check border rounded p-2 mb-2">
+            <input class="form-check-input" type="radio" name="new_slot_id"
+                   value="{{ slot.id }}" id="slot_{{ slot.id }}" required>
+            <label class="form-check-label" for="slot_{{ slot.id }}">
+              <strong>{{ slot.date.strftime('%d %b %Y') }}</strong>
+              {{ slot.start_time.strftime('%H:%M') }} – {{ slot.end_time.strftime('%H:%M') }}
+              &nbsp;|&nbsp; Examiner: {{ slot.examiner.username }}
+              &nbsp;|&nbsp; Seats left: {{ slot.available_seats }}
+            </label>
+          </div>
+        {% endfor %}
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-warning text-dark">Confirm Reschedule</button>
+        <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+    {% else %}
+      <div class="alert alert-warning">No other available slots for this examination.</div>
+      <a href="{{ url_for('admin.bookings') }}" class="btn btn-outline-secondary">Back</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,9 @@
+{% extends "student/base_student.html" %}
+{% block title %}Examination History{% endblock %}
+{% block student_content %}
+<h2>Examination History</h2>
+<p class="text-muted">Past, cancelled, and completed examination booking records.</p>
+{% include 'student/_booking_table.html' %}
+{% include '_booking_history.html' %}
+{% include '_examination_history.html' %}
+{% endblock %}

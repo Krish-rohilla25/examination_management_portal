@@ -1,0 +1,11 @@
+<h4 class="mt-4">Booking History</h4>
+<div class="table-responsive"><table class="table table-bordered align-middle small">
+  <thead><tr><th>Time (UTC)</th><th>Booking</th><th>Action</th><th>Status</th><th>Examination</th><th>Slot (UTC)</th><th>Examiner</th><th>Changed By</th><th>Details</th></tr></thead>
+  <tbody>{% for event in history_entries %}<tr>
+    <td>{{ event.occurred_at.strftime('%d %b %Y %H:%M:%S') }}</td>
+    <td><a href="{{ url_for('admin.booking_detail' if current_user.role == 'admin' else 'student.booking_detail', booking_id=event.booking_id) }}">#{{ event.booking_id }}</a>{% if current_user.role == 'admin' %}<br>{{ event.booking.student.username }}{% endif %}</td>
+    <td>{{ event.action }}</td><td>{{ event.status }}</td><td>{{ event.examination_name }} ({{ event.course_code }})</td>
+    <td>#{{ event.slot_id }} · {{ event.slot_date.strftime('%d %b %Y') }} {{ event.start_time.strftime('%H:%M') }} – {{ event.end_time.strftime('%H:%M') }}</td>
+    <td>{{ event.examiner_name }}</td><td>{{ event.actor_name }}</td><td>{{ event.notes or '—' }}</td>
+  </tr>{% else %}<tr><td colspan="9" class="text-muted">No booking history recorded.</td></tr>{% endfor %}</tbody>
+</table></div>

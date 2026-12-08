@@ -1,0 +1,31 @@
+{% extends "student/base_student.html" %}
+{% block title %}Examinations{% endblock %}
+{% block student_content %}
+<h2 class="mb-4">Examinations</h2>
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-md-3"><label for="q" class="form-label">Search</label>
+    <input id="q" name="q" class="form-control" value="{{ request.args.get('q', '') }}" placeholder="Examination or course"></div>
+  <div class="col-md-3"><label for="course_id" class="form-label">Course</label><select id="course_id" name="course_id" class="form-select">
+    <option value="">All courses</option>
+    {% for course in courses %}<option value="{{ course.id }}" {% if request.args.get('course_id') == course.id|string %}selected{% endif %}>{{ course.course_code }} — {{ course.name }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><label for="exam_type" class="form-label">Type</label><select id="exam_type" name="exam_type" class="form-select">
+    <option value="">All types</option>
+    {% for type in ['Viva', 'Practical', 'Project Demo', 'Assessment'] %}<option {% if request.args.get('exam_type') == type %}selected{% endif %}>{{ type }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2"><label for="status" class="form-label">Status</label><select id="status" name="status" class="form-select">
+    <option value="">All statuses</option>
+    {% for status in ['Slot Creation', 'Booking Open', 'Closed', 'Completed'] %}<option {% if request.args.get('status') == status %}selected{% endif %}>{{ status }}</option>{% endfor %}
+  </select></div>
+  <div class="col-md-2 d-flex align-items-end gap-2"><button class="btn btn-primary" type="submit">Search</button><a href="{{ url_for('student.examinations') }}" class="btn btn-outline-secondary">Reset</a></div>
+</form>
+<div class="table-responsive"><table class="table table-bordered align-middle">
+  <thead><tr><th>Examination</th><th>Course</th><th>Type</th><th>Duration</th><th>Status</th><th>Booking Deadline (UTC)</th><th>Action</th></tr></thead>
+  <tbody>{% for exam in examinations %}<tr>
+    <td>{{ exam.name }}</td><td>{{ exam.course.course_code }}</td><td>{{ exam.exam_type }}</td><td>{{ exam.duration_minutes }} min</td>
+    <td>{{ exam.status }}{% if booking_is_open(exam) %}<span class="badge bg-success ms-1">Booking open</span>{% endif %}</td>
+    <td>{{ exam.booking_end.strftime('%d %b %Y %H:%M') if exam.booking_end else 'Not set' }}</td>
+    <td><a href="{{ url_for('student.slots', exam_id=exam.id) }}" class="btn btn-sm btn-outline-primary">View Slots</a></td>
+  </tr>{% else %}<tr><td colspan="7" class="text-muted">No matching examinations.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

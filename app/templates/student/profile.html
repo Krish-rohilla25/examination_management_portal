@@ -1,0 +1,17 @@
+{% extends "student/base_student.html" %}
+{% block title %}My Profile{% endblock %}
+{% block student_content %}
+<h2 class="mb-4">My Profile</h2>
+<form method="POST" class="card card-body" style="max-width:600px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input id="username" name="username" class="form-control" maxlength="80" value="{{ request.form.get('username', current_user.username) }}" required>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input id="email" name="email" type="email" class="form-control" maxlength="120" value="{{ request.form.get('email', current_user.email) }}" required>
+  </div>
+  <div><button type="submit" class="btn btn-primary">Update Profile</button></div>
+</form>
+{% endblock %}

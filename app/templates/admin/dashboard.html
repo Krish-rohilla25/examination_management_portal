@@ -1,0 +1,125 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">Dashboard</h2>
+  {% if stats.pending_examiners > 0 %}
+    <a href="{{ url_for('admin.examiners') }}" class="btn btn-warning btn-sm">
+      <i class="bi bi-bell me-1"></i> {{ stats.pending_examiners }} Pending Approval
+    </a>
+  {% endif %}
+</div>
+
+<!-- Stats cards -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card text-white bg-primary">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Courses</div>
+          <h3 class="mb-0 fw-bold">{{ stats.courses }}</h3>
+        </div>
+        <i class="bi bi-book fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-primary border-0 pt-0">
+        <a href="{{ url_for('admin.courses') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-success">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Examinations</div>
+          <h3 class="mb-0 fw-bold">{{ stats.examinations }}</h3>
+        </div>
+        <i class="bi bi-clipboard-check fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-success border-0 pt-0">
+        <a href="{{ url_for('admin.examinations') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-warning">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Examiners</div>
+          <h3 class="mb-0 fw-bold">{{ stats.examiners }}</h3>
+        </div>
+        <i class="bi bi-person-workspace fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-warning border-0 pt-0">
+        <a href="{{ url_for('admin.examiners') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-info">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Students</div>
+          <h3 class="mb-0 fw-bold">{{ stats.students }}</h3>
+        </div>
+        <i class="bi bi-mortarboard fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-info border-0 pt-0">
+        <a href="{{ url_for('admin.students') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-secondary">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Exam Slots</div>
+          <h3 class="mb-0 fw-bold">{{ stats.slots }}</h3>
+        </div>
+        <i class="bi bi-calendar3 fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-secondary border-0 pt-0">
+        <a href="{{ url_for('admin.slots') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-white bg-dark">
+      <div class="card-body d-flex justify-content-between align-items-center">
+        <div>
+          <div class="small">Bookings</div>
+          <h3 class="mb-0 fw-bold">{{ stats.bookings }}</h3>
+        </div>
+        <i class="bi bi-bookmark-check fs-1 opacity-50"></i>
+      </div>
+      <div class="card-footer bg-dark border-0 pt-0">
+        <a href="{{ url_for('admin.bookings') }}" class="text-white small">View all &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quick links -->
+<div class="card">
+  <div class="card-header fw-bold">Quick Actions</div>
+  <div class="card-body d-flex flex-wrap gap-2">
+    <a href="{{ url_for('admin.course_new') }}" class="btn btn-outline-primary btn-sm">
+      <i class="bi bi-plus-circle me-1"></i> Add Course
+    </a>
+    <a href="{{ url_for('admin.examination_new') }}" class="btn btn-outline-success btn-sm">
+      <i class="bi bi-plus-circle me-1"></i> Add Examination
+    </a>
+    <a href="{{ url_for('admin.examiners') }}" class="btn btn-outline-warning btn-sm">
+      <i class="bi bi-person-check me-1"></i> Manage Examiners
+    </a>
+    <a href="{{ url_for('admin.search') }}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-search me-1"></i> Search
+    </a>
+  </div>
+</div>
+{% endblock %}

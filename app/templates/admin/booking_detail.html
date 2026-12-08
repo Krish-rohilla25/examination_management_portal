@@ -1,0 +1,9 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Booking #{{ booking.id }}{% endblock %}
+{% block admin_content %}
+<h2>Booking #{{ booking.id }}</h2>
+<p>Student: {{ booking.student.username }} (#{{ booking.student_id }}) · Examination: {{ booking.slot.examination.name }} · Status: {{ booking.status }}</p>
+<p>Current slot: #{{ booking.slot_id }}, {{ booking.slot.date.strftime('%d %b %Y') }} {{ booking.slot.start_time.strftime('%H:%M') }} UTC · Examiner: {{ booking.slot.examiner.username }}</p>
+{% include '_evaluation.html' %}
+{% include '_booking_history.html' %}
+{% endblock %}

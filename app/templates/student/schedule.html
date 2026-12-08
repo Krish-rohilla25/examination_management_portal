@@ -1,0 +1,7 @@
+{% extends "student/base_student.html" %}
+{% block title %}Examination Schedule{% endblock %}
+{% block student_content %}
+<h2>Examination Schedule</h2>
+<p class="text-muted">Your upcoming booked examinations, ordered by date and time. All times use UTC.</p>
+{% include 'student/_booking_table.html' %}
+{% endblock %}

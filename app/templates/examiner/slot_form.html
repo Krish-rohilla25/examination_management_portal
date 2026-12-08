@@ -1,0 +1,28 @@
+{% extends "examiner/base_examiner.html" %}
+{% block title %}{{ 'Edit' if slot else 'Create' }} Slot{% endblock %}
+{% block examiner_content %}
+<h2 class="mb-4">{{ 'Edit' if slot else 'Create' }} Examination Slot</h2>
+{% if exams %}
+<form method="POST" class="card card-body" style="max-width:650px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="mb-3">
+    <label for="examination_id" class="form-label">Examination</label>
+    <select id="examination_id" name="examination_id" class="form-select" required {% if slot %}disabled{% endif %}>
+      {% for exam in exams %}
+      <option value="{{ exam.id }}" data-duration="{{ exam.duration_minutes }}" data-booking-end="{{ exam.booking_end.isoformat() if exam.booking_end else '' }}" {% if request.form.get('examination_id', selected_exam_id|string) == exam.id|string %}selected{% endif %}>{{ exam.name }} ({{ exam.course.course_code }}) — {{ exam.duration_minutes }} min</option>
+      {% endfor %}
+    </select>
+  </div>
+  <p class="text-muted">Enter all dates and times in UTC. Slots must be in the future and cannot overlap your other slots.</p>
+  {% for field, label, type, value in [('date', 'Date', 'date', slot.date.strftime('%Y-%m-%d') if slot else ''), ('start_time', 'Start Time', 'time', slot.start_time.strftime('%H:%M') if slot else ''), ('end_time', 'End Time', 'time', slot.end_time.strftime('%H:%M') if slot else ''), ('max_capacity', 'Capacity', 'number', slot.max_capacity if slot else 1)] %}
+  <div class="mb-3">
+    <label for="{{ field }}" class="form-label">{{ label }}</label>
+    <input id="{{ field }}" name="{{ field }}" type="{{ type }}" class="form-control"
+           value="{{ request.form.get(field, value) }}" {% if field == 'max_capacity' %}min="1" max="2147483647" step="1"{% endif %} required>
+  </div>
+  {% endfor %}
+  <div><button type="submit" class="btn btn-primary">Save Slot</button>
+    <a href="{{ url_for('examiner.slots') }}" class="btn btn-outline-secondary">Cancel</a></div>
+</form>
+{% else %}<p class="alert alert-info">No examinations are currently open for slot creation.</p>{% endif %}
+{% endblock %}

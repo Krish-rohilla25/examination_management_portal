@@ -1,0 +1,19 @@
+{% extends "student/base_student.html" %}
+{% block title %}Available Slots{% endblock %}
+{% block student_content %}
+<h2>{{ exam.name }} — Available Slots</h2>
+<p>{{ exam.course.name }} · {{ exam.exam_type }} · {{ exam.duration_minutes }} min · All times in UTC</p>
+<p>Booking period: {{ exam.booking_start.strftime('%d %b %Y %H:%M') if exam.booking_start else 'No start set' }} – {{ exam.booking_end.strftime('%d %b %Y %H:%M') if exam.booking_end else 'No deadline set' }}</p>
+{% if existing %}<p class="alert alert-info">You already have a booking for this examination. <a href="{{ url_for('student.booking_detail', booking_id=existing.id) }}">View booking</a></p>
+{% elif not booking_open %}<p class="alert alert-warning">Student booking is currently closed.</p>{% endif %}
+<div class="table-responsive"><table class="table table-bordered align-middle">
+  <thead><tr><th>Date</th><th>Time (UTC)</th><th>Examiner</th><th>Seats Left</th><th>Action</th></tr></thead>
+  <tbody>{% for slot in slots %}<tr>
+    <td>{{ slot.date.strftime('%d %b %Y') }}</td><td>{{ slot.start_time.strftime('%H:%M') }} – {{ slot.end_time.strftime('%H:%M') }}</td>
+    <td>{{ slot.examiner.examiner_profile.full_name }}</td><td>{{ slot.available_seats }} / {{ slot.max_capacity }}</td>
+    <td>{% if booking_open and not existing %}<form method="POST" action="{{ url_for('student.book', slot_id=slot.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-sm btn-primary">Book Slot</button>
+    </form>{% else %}Booking unavailable{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="5" class="text-muted">No available future slots.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

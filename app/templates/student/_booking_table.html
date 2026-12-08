@@ -1,0 +1,17 @@
+<div class="table-responsive"><table class="table table-bordered align-middle">
+  <thead><tr><th>Booking</th><th>Examination</th><th>Slot (UTC)</th><th>Examiner</th><th>Status</th><th>Result</th><th>Feedback</th><th>Action</th></tr></thead>
+  <tbody>{% for booking in bookings %}<tr>
+    <td><a href="{{ url_for('student.booking_detail', booking_id=booking.id) }}">#{{ booking.id }}</a></td>
+    <td>{{ booking.slot.examination.name }} ({{ booking.slot.examination.course.course_code }})</td>
+    <td>{{ booking.slot.date.strftime('%d %b %Y') }} {{ booking.slot.start_time.strftime('%H:%M') }} – {{ booking.slot.end_time.strftime('%H:%M') }}</td>
+    <td>{{ booking.slot.examiner.examiner_profile.full_name if booking.slot.examiner.examiner_profile else booking.slot.examiner.username }}</td>
+    <td>{{ booking.status }}{% if booking.slot.status == 'Cancelled' %}<span class="d-block text-danger">Slot cancelled</span>{% endif %}</td>
+    {% if result_published(booking) %}
+    {% set saved = booking.evaluation %}
+    <td>{{ saved.marks if saved else booking.marks_obtained }} / {{ saved.max_marks if saved else booking.slot.examination.max_marks }}</td><td>{{ (saved.remarks if saved else booking.remarks) or 'No feedback provided.' }}</td>
+    {% else %}<td>{{ 'Awaiting publication' if booking.status == 'Completed' else '—' }}</td><td>—</td>{% endif %}
+    <td>{% if can_cancel_booking(booking) %}<form method="POST" action="{{ url_for('student.cancel', booking_id=booking.id) }}" onsubmit="return confirm('Cancel this booking?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+    </form>{% else %}—{% endif %}</td>
+  </tr>{% else %}<tr><td colspan="8" class="text-muted">No booking records to display.</td></tr>{% endfor %}</tbody>
+</table></div>

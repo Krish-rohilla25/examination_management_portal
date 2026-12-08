@@ -1,0 +1,59 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}All Slots{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <h2 class="fw-bold">All Examination Slots</h2>
+</div>
+
+{% if slots %}
+<div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle small">
+    <thead class="table-secondary">
+      <tr>
+        <th>#</th>
+        <th>Examination</th>
+        <th>Examiner</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Capacity</th>
+        <th>Available</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in slots %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.examination.name }}</td>
+        <td>{{ s.examiner.username }}</td>
+        <td>{{ s.date.strftime('%d %b %Y') }}</td>
+        <td>{{ s.start_time.strftime('%H:%M') }} – {{ s.end_time.strftime('%H:%M') }}</td>
+        <td>{{ s.max_capacity }}</td>
+        <td>{{ s.available_seats }}</td>
+        <td>
+          <span class="badge
+            {% if s.status == 'Available' %}bg-success
+            {% elif s.status == 'Full' %}bg-danger
+            {% elif s.status == 'Completed' %}bg-dark
+            {% else %}bg-secondary{% endif %}">
+            {{ s.status }}
+          </span>
+        </td>
+        <td>
+          <a href="{{ url_for('admin.slot_change_examiner', slot_id=s.id) }}"
+             class="btn btn-sm btn-outline-warning" title="Change Examiner">
+            <i class="bi bi-person-gear"></i>
+          </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No examination slots created yet.</div>
+{% endif %}
+{% endblock %}
+

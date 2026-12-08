@@ -1,0 +1,114 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Examinations{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">Examinations</h2>
+  <a href="{{ url_for('admin.examination_new') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i> New Examination
+  </a>
+</div>
+
+{% if examinations %}
+<div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle small">
+    <thead class="table-success">
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Type</th>
+        <th>Max Marks</th>
+        <th>Status</th>
+        <th>Slots</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in examinations %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.name }}</td>
+        <td><span class="badge bg-primary">{{ e.course.course_code }}</span></td>
+        <td>{{ e.exam_type }}</td>
+        <td>{{ e.max_marks }}</td>
+        <td>
+          {% set status_colors = {
+            'Draft': 'secondary',
+            'Slot Creation': 'info',
+            'Booking Open': 'success',
+            'Closed': 'warning',
+            'Completed': 'dark'
+          } %}
+          <span class="badge bg-{{ status_colors.get(e.status, 'secondary') }}">{{ e.status }}</span>
+        </td>
+        <td>{{ e.slots | length }}</td>
+        <td>
+          <a href="{{ url_for('admin.history', exam_id=e.id) }}" class="btn btn-sm btn-outline-primary">History</a>
+          <!-- Status change actions -->
+          <div class="dropdown d-inline">
+            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+              Status
+            </button>
+            <ul class="dropdown-menu">
+              <li>
+                <form method="POST" action="{{ url_for('admin.examination_status', exam_id=e.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="open_slot_creation">
+                  <button class="dropdown-item" type="submit">Open Slot Creation</button>
+                </form>
+              </li>
+              <li>
+                <form method="POST" action="{{ url_for('admin.examination_status', exam_id=e.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="close_slot_creation">
+                  <button class="dropdown-item" type="submit">Close Slot Creation</button>
+                </form>
+              </li>
+              <li>
+                <form method="POST" action="{{ url_for('admin.examination_status', exam_id=e.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="open_booking">
+                  <button class="dropdown-item" type="submit">Open Booking</button>
+                </form>
+              </li>
+              <li>
+                <form method="POST" action="{{ url_for('admin.examination_status', exam_id=e.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="close_booking">
+                  <button class="dropdown-item" type="submit">Close Booking</button>
+                </form>
+              </li>
+              <li>
+                <form method="POST" action="{{ url_for('admin.examination_status', exam_id=e.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="mark_completed">
+                  <button class="dropdown-item" type="submit">Complete and Publish Results</button>
+                </form>
+              </li>
+            </ul>
+          </div>
+
+          <a href="{{ url_for('admin.rubrics', exam_id=e.id) }}"
+             class="btn btn-sm btn-outline-info" title="Rubrics">
+            <i class="bi bi-list-check"></i>
+          </a>
+          <a href="{{ url_for('admin.examination_edit', exam_id=e.id) }}"
+             class="btn btn-sm btn-outline-primary">Edit</a>
+          <form method="POST" action="{{ url_for('admin.examination_delete', exam_id=e.id) }}"
+                class="d-inline"
+                onsubmit="return confirm('Delete this examination?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Del</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No examinations yet. <a href="{{ url_for('admin.examination_new') }}">Create one.</a></div>
+{% endif %}
+{% endblock %}
+

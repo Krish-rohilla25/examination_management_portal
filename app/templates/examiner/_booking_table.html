@@ -1,0 +1,19 @@
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+  <thead><tr><th>Booking</th><th>Student</th><th>Email</th><th>Examination</th><th>Slot (UTC)</th><th>Status</th><th>Marks</th><th>Remarks</th><th>Action</th></tr></thead>
+  <tbody>
+  {% for booking in bookings %}
+  <tr>
+    <td>{{ booking.id }}</td><td>{{ booking.student.username }}</td><td>{{ booking.student.email }}</td>
+    <td>{{ booking.slot.examination.name }}</td>
+    <td>{{ booking.slot.date.strftime('%d %b %Y') }} {{ booking.slot.start_time.strftime('%H:%M') }}</td>
+    <td>{{ booking.status }}</td><td>{{ booking.marks_obtained if booking.marks_obtained is not none else '—' }}</td>
+    <td>{{ booking.remarks or '—' }}</td>
+    <td>{% if booking.status in ['Booked', 'Completed'] and booking.slot.status != 'Cancelled' %}
+      <a href="{{ url_for('examiner.evaluate', booking_id=booking.id) }}" class="btn btn-sm btn-outline-primary">{{ 'View Evaluation' if booking.status == 'Completed' else 'Evaluate' }}</a>
+      {% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="9" class="text-muted">No student bookings.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>

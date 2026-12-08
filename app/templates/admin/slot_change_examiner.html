@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Change Examiner – Slot #{{ slot.id }}{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.slots') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i> Back to Slots
+  </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:600px;">
+  <div class="card-header fw-bold bg-warning text-dark">
+    Change Examiner — Slot #{{ slot.id }}
+  </div>
+  <div class="card-body">
+    <div class="mb-3 p-3 bg-light rounded">
+      <p class="mb-1"><strong>Examination:</strong> {{ slot.examination.name }}</p>
+      <p class="mb-1"><strong>Date:</strong> {{ slot.date.strftime('%d %b %Y') }}
+        {{ slot.start_time.strftime('%H:%M') }} – {{ slot.end_time.strftime('%H:%M') }}</p>
+      <p class="mb-0"><strong>Current Examiner:</strong> {{ slot.examiner.username }}</p>
+    </div>
+
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label fw-bold">Select New Examiner</label>
+        <select name="examiner_id" class="form-select" required>
+          <option value="">-- Select --</option>
+          {% for ep in examiners %}
+            <option value="{{ ep.user_id }}"
+                    {% if ep.user_id == slot.examiner_id %}selected{% endif %}>
+              {{ ep.full_name }} ({{ ep.user.username }}) — {{ ep.department or 'N/A' }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-warning text-dark">Update Examiner</button>
+        <a href="{{ url_for('admin.slots') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

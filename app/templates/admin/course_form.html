@@ -1,0 +1,54 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if course else 'New' }} Course{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.courses') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i> Back to Courses
+  </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:600px;">
+  <div class="card-header fw-bold bg-primary text-white">
+    {{ 'Edit Course' if course else 'New Course' }}
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label">Course Code <span class="text-danger">*</span></label>
+        <input type="text" name="course_code" class="form-control"
+               value="{{ request.form.get('course_code', course.course_code if course else '') }}"
+               placeholder="e.g. CS101" required maxlength="20">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Course Name <span class="text-danger">*</span></label>
+        <input type="text" name="name" class="form-control"
+               value="{{ request.form.get('name', course.name if course else '') }}"
+               placeholder="e.g. Introduction to Python" required maxlength="150">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea name="description" class="form-control" rows="3"
+                  placeholder="Optional description" maxlength="10000">{{ request.form.get('description', course.description if course else '') }}</textarea>
+      </div>
+      {% if course %}
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+          <option value="active"   {% if course.status == 'active' %}selected{% endif %}>Active</option>
+          <option value="inactive" {% if course.status == 'inactive' %}selected{% endif %}>Inactive</option>
+        </select>
+      </div>
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          {{ 'Update' if course else 'Create' }} Course
+        </button>
+        <a href="{{ url_for('admin.courses') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

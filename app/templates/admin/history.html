@@ -1,0 +1,12 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}History{% endblock %}
+{% block admin_content %}
+<h2>Examination and Booking History</h2>
+<form method="GET" class="row g-2 mb-4">
+  <div class="col-md-4"><label for="student_id" class="form-label">Student ID</label><input id="student_id" name="student_id" type="number" min="1" class="form-control" value="{{ request.args.get('student_id', '') }}"></div>
+  <div class="col-md-4"><label for="exam_id" class="form-label">Examination ID</label><input id="exam_id" name="exam_id" type="number" min="1" class="form-control" value="{{ request.args.get('exam_id', '') }}"></div>
+  <div class="col-md-4 d-flex align-items-end gap-2"><button type="submit" class="btn btn-primary">Filter</button><a href="{{ url_for('admin.history') }}" class="btn btn-outline-secondary">Reset</a></div>
+</form>
+{% include '_booking_history.html' %}
+{% include '_examination_history.html' %}
+{% endblock %}

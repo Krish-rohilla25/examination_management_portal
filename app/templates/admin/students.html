@@ -1,0 +1,44 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Students{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <h2 class="fw-bold">Students</h2>
+</div>
+
+{% if students %}
+<div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle">
+    <thead class="table-info">
+      <tr>
+        <th>#</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Active</th>
+        <th>Registered</th>
+        <th>Bookings</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.username }}</td>
+        <td>{{ s.email }}</td>
+        <td>
+          <span class="badge {% if s.is_active %}bg-success{% else %}bg-secondary{% endif %}">
+            {{ 'Yes' if s.is_active else 'No' }}
+          </span>
+        </td>
+        <td class="small text-muted">{{ s.created_at.strftime('%d %b %Y') }}</td>
+        <td>{{ s.bookings | length }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No students registered yet.</div>
+{% endif %}
+{% endblock %}
+

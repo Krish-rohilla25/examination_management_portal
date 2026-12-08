@@ -1,0 +1,23 @@
+{% extends "examiner/base_examiner.html" %}
+{% block title %}Examinations{% endblock %}
+{% block examiner_content %}
+<h2>Examinations</h2>
+<p class="text-muted">Assigned examinations have slots assigned to you. You can also create slots for examinations currently open for slot creation.</p>
+<div class="table-responsive">
+<table class="table table-bordered align-middle">
+  <thead><tr><th>Examination</th><th>Course</th><th>Duration</th><th>Status</th><th>My Slots</th><th>Slot Creation Period (UTC)</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for item in exam_data %}
+    <tr>
+      <td>{{ item.exam.name }}{% if item.my_slots_count %}<span class="badge bg-primary ms-1">Assigned</span>{% endif %}</td>
+      <td>{{ item.exam.course.course_code }}</td><td>{{ item.exam.duration_minutes }} min</td>
+      <td>{{ item.exam.status }}</td><td>{{ item.my_slots_count }}</td>
+      <td>{{ item.exam.slot_creation_start.strftime('%d %b %Y %H:%M') if item.exam.slot_creation_start else 'No start set' }}
+        – {{ item.exam.slot_creation_end.strftime('%d %b %Y %H:%M') if item.exam.slot_creation_end else 'No end set' }}</td>
+      <td>{% if item.can_create_slot %}<a href="{{ url_for('examiner.slot_new', exam_id=item.exam.id) }}" class="btn btn-sm btn-primary">Create Slot</a>{% else %}Slot creation closed{% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="7" class="text-muted">No assigned examinations or examinations open for slot creation.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

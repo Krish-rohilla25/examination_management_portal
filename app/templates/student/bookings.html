@@ -1,0 +1,9 @@
+{% extends "student/base_student.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block student_content %}
+<h2>My Bookings</h2>
+<p class="text-muted">View the current status of all your booking records.</p>
+{% include 'student/_booking_table.html' %}
+{% if show_evaluation %}{% include '_evaluation.html' %}{% endif %}
+{% if history_entries is defined %}{% include '_booking_history.html' %}{% endif %}
+{% endblock %}

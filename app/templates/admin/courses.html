@@ -1,0 +1,58 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Courses{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">Courses</h2>
+  <a href="{{ url_for('admin.course_new') }}" class="btn btn-primary btn-sm">
+    <i class="bi bi-plus-circle me-1"></i> New Course
+  </a>
+</div>
+
+{% if courses %}
+<div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle">
+    <thead class="table-primary">
+      <tr>
+        <th>#</th>
+        <th>Code</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Exams</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in courses %}
+      <tr>
+        <td>{{ c.id }}</td>
+        <td><span class="badge bg-primary">{{ c.course_code }}</span></td>
+        <td>{{ c.name }}</td>
+        <td class="text-muted small">{{ c.description or '—' }}</td>
+        <td>
+          <span class="badge {% if c.status == 'active' %}bg-success{% else %}bg-secondary{% endif %}">
+            {{ c.status }}
+          </span>
+        </td>
+        <td>{{ c.examinations | length }}</td>
+        <td>
+          <a href="{{ url_for('admin.course_edit', course_id=c.id) }}"
+             class="btn btn-sm btn-outline-primary">Edit</a>
+          <form method="POST" action="{{ url_for('admin.course_delete', course_id=c.id) }}"
+                class="d-inline"
+                onsubmit="return confirm('Delete this course? This cannot be undone.');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <div class="alert alert-info">No courses yet. <a href="{{ url_for('admin.course_new') }}">Create one.</a></div>
+{% endif %}
+{% endblock %}
+

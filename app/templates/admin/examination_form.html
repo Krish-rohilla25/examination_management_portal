@@ -1,0 +1,104 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Edit' if exam else 'New' }} Examination{% endblock %}
+
+{% block admin_content %}
+<div class="mb-4">
+  <a href="{{ url_for('admin.examinations') }}" class="btn btn-sm btn-outline-secondary">
+    <i class="bi bi-arrow-left me-1"></i> Back to Examinations
+  </a>
+</div>
+
+<div class="card shadow-sm" style="max-width:700px;">
+  <div class="card-header fw-bold bg-success text-white">
+    {{ 'Edit Examination' if exam else 'New Examination' }}
+  </div>
+  <div class="card-body">
+    <form method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="mb-3">
+        <label class="form-label">Course <span class="text-danger">*</span></label>
+        <select name="course_id" class="form-select" required>
+          <option value="">-- Select Course --</option>
+          {% for c in courses %}
+            <option value="{{ c.id }}" {% if request.form.get('course_id', exam.course_id|string if exam else '') == c.id|string %}selected{% endif %}>
+              {{ c.course_code }} – {{ c.name }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Examination Name <span class="text-danger">*</span></label>
+        <input type="text" name="name" class="form-control"
+               value="{{ request.form.get('name', exam.name if exam else '') }}" required maxlength="150">
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Type <span class="text-danger">*</span></label>
+          <select name="exam_type" class="form-select" required>
+            {% for t in ['Viva', 'Practical', 'Project Demo', 'Assessment'] %}
+              <option value="{{ t }}" {% if request.form.get('exam_type', exam.exam_type if exam else 'Viva') == t %}selected{% endif %}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Duration (min)</label>
+          <input type="number" name="duration_minutes" class="form-control" min="1" max="2147483647" step="1" required
+                 value="{{ request.form.get('duration_minutes', exam.duration_minutes if exam else 60) }}">
+        </div>
+        <div class="col-md-3 mb-3">
+          <label class="form-label">Max Marks</label>
+          <input type="number" name="max_marks" class="form-control" step="any" min="0" required
+                 value="{{ request.form.get('max_marks', exam.max_marks if exam else 100) }}">
+        </div>
+      </div>
+
+      <hr>
+      <p class="text-muted small mb-2">Timeline Configuration (UTC)</p>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Slot Creation Start</label>
+          <input type="datetime-local" name="slot_creation_start" class="form-control"
+                 value="{{ request.form.get('slot_creation_start', exam.slot_creation_start.strftime('%Y-%m-%dT%H:%M') if exam and exam.slot_creation_start else '') }}">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Slot Creation End</label>
+          <input type="datetime-local" name="slot_creation_end" class="form-control"
+                 value="{{ request.form.get('slot_creation_end', exam.slot_creation_end.strftime('%Y-%m-%dT%H:%M') if exam and exam.slot_creation_end else '') }}">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Booking Start</label>
+          <input type="datetime-local" name="booking_start" class="form-control"
+                 value="{{ request.form.get('booking_start', exam.booking_start.strftime('%Y-%m-%dT%H:%M') if exam and exam.booking_start else '') }}">
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Booking End</label>
+          <input type="datetime-local" name="booking_end" class="form-control"
+                 value="{{ request.form.get('booking_end', exam.booking_end.strftime('%Y-%m-%dT%H:%M') if exam and exam.booking_end else '') }}">
+        </div>
+      </div>
+
+      {% if exam %}
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+          {% for s in ['Draft', 'Slot Creation', 'Booking Open', 'Closed', 'Completed'] %}
+            <option value="{{ s }}" {% if request.form.get('status', exam.status) == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-success">
+          {{ 'Update' if exam else 'Create' }} Examination
+        </button>
+        <a href="{{ url_for('admin.examinations') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="nav nav-pills gap-2 mb-4" aria-label="Examiner navigation">
+  {% for endpoint, label in [('dashboard', 'Dashboard'), ('examinations', 'Examinations'), ('slots', 'My Slots'), ('all_bookings', 'Student Bookings'), ('profile', 'My Profile')] %}
+  <a class="nav-link {% if request.endpoint == 'examiner.' ~ endpoint %}active{% endif %}"
+     href="{{ url_for('examiner.' ~ endpoint) }}">{{ label }}</a>
+  {% endfor %}
+</nav>
+{% block examiner_content %}{% endblock %}
+{% endblock %}

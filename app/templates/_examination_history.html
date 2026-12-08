@@ -1,0 +1,8 @@
+<h4 class="mt-4">Examination Status History</h4>
+<div class="table-responsive"><table class="table table-bordered small">
+  <thead><tr><th>Time (UTC)</th><th>Examination</th><th>Action</th><th>Status</th><th>Changed By</th><th>Details</th></tr></thead>
+  <tbody>{% for event in examination_entries %}<tr>
+    <td>{{ event.occurred_at.strftime('%d %b %Y %H:%M:%S') }}</td><td>#{{ event.examination_id }} {{ event.examination_name }} ({{ event.course_code }})</td>
+    <td>{{ event.action }}</td><td>{{ event.status }}</td><td>{{ event.actor_name }}</td><td>{{ event.notes or '—' }}</td>
+  </tr>{% else %}<tr><td colspan="6" class="text-muted">No examination status history recorded.</td></tr>{% endfor %}</tbody>
+</table></div>

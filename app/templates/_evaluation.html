@@ -1,0 +1,15 @@
+{% if evaluation %}
+<h4 class="mt-4">Evaluation Record</h4>
+<div class="card card-body">
+  <p>Marks: {{ evaluation.marks }} / {{ evaluation.max_marks }}</p>
+  <p>Remarks: {{ evaluation.remarks or 'No remarks provided.' }}</p>
+  <p>Evaluated by: {{ evaluation.examiner_name or 'Not recorded' }} · Completed at (UTC): {{ evaluation.evaluated_at.strftime('%d %b %Y %H:%M:%S') if evaluation.evaluated_at else 'Not recorded' }}</p>
+  {% if evaluation.imported %}<p class="text-muted">Imported evaluation. Original examiner, completion time, rubric scores, and historical maximum were not recorded; the maximum shown is from the examination at import.</p>{% endif %}
+  {% if evaluation.rubric_scores %}
+  <div class="table-responsive"><table class="table table-bordered mb-0">
+    <thead><tr><th>Criterion</th><th>Score</th><th>Maximum</th><th>Weightage</th></tr></thead>
+    <tbody>{% for score in evaluation.rubric_scores %}<tr><td>{{ score.criterion }}</td><td>{{ score.score }}</td><td>{{ score.max_marks }}</td><td>{{ score.weightage }}%</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+</div>
+{% endif %}

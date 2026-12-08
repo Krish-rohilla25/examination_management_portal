@@ -1,0 +1,24 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Add Examiner{% endblock %}
+{% block admin_content %}
+<h2 class="mb-4">Add Examiner</h2>
+<form method="POST" class="card card-body" style="max-width:600px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for field, label, type in [('username', 'Username', 'text'), ('full_name', 'Full Name', 'text'), ('email', 'Email', 'email'), ('department', 'Department', 'text'), ('contact', 'Contact', 'text')] %}
+  <div class="mb-3">
+    <label for="{{ field }}" class="form-label">{{ label }}</label>
+    <input id="{{ field }}" name="{{ field }}" type="{{ type }}" class="form-control" maxlength="{{ {'username': 80, 'full_name': 150, 'email': 120, 'department': 100, 'contact': 50}[field] }}"
+           value="{{ request.form.get(field, '') }}" {% if field in ['username', 'full_name', 'email'] %}required{% endif %}>
+  </div>
+  {% endfor %}
+  <div class="mb-3">
+    <label for="password" class="form-label">Initial Password</label>
+    <input id="password" name="password" type="password" class="form-control" minlength="6" autocomplete="new-password" required maxlength="128">
+  </div>
+  <p class="text-muted">Examiners added here are approved immediately.</p>
+  <div>
+    <button type="submit" class="btn btn-primary">Add Examiner</button>
+    <a href="{{ url_for('admin.examiners') }}" class="btn btn-outline-secondary">Cancel</a>
+  </div>
+</form>
+{% endblock %}

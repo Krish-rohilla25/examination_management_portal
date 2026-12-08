@@ -1,0 +1,15 @@
+{% extends "student/base_student.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block student_content %}
+<h2 class="mb-4">Student Dashboard</h2>
+<div class="row g-3 mb-4">
+  {% for key, label in [('available_exams', 'Examinations Open for Booking'), ('bookings', 'My Booking Records'), ('upcoming', 'Upcoming Examinations'), ('results', 'Published Results')] %}
+  <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <h6 class="text-muted">{{ label }}</h6><p class="fs-2 mb-0">{{ stats[key] }}</p>
+  </div></div></div>
+  {% endfor %}
+</div>
+<h4>Upcoming Examinations</h4>
+{% include 'student/_booking_table.html' %}
+<a href="{{ url_for('student.schedule') }}" class="btn btn-outline-primary">View Full Schedule</a>
+{% endblock %}

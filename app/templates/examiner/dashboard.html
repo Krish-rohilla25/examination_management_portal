@@ -1,0 +1,32 @@
+{% extends "examiner/base_examiner.html" %}
+{% block title %}Examiner Dashboard{% endblock %}
+{% block examiner_content %}
+<h2 class="mb-4">Examiner Dashboard</h2>
+<div class="row g-3 mb-4">
+  {% for key, label in [('assigned_exams', 'Assigned Examinations'), ('created_slots', 'Examination Slots'), ('students_booked', 'Students Booked'), ('pending_evaluations', 'Pending Evaluations')] %}
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100"><div class="card-body">
+      <h6 class="text-muted">{{ label }}</h6><p class="fs-2 mb-0">{{ stats[key] }}</p>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+<h4>Recent Slots</h4>
+<ul class="list-group mb-4">
+  {% for slot in recent_slots %}
+  <li class="list-group-item d-flex justify-content-between flex-wrap gap-2">
+    <span>{{ slot.examination.name }} — {{ slot.date.strftime('%d %b %Y') }} {{ slot.start_time.strftime('%H:%M') }} UTC</span>
+    <a href="{{ url_for('examiner.slot_students', slot_id=slot.id) }}">View students</a>
+  </li>
+  {% else %}<li class="list-group-item text-muted">No slots assigned yet. Open Examinations to create a slot.</li>{% endfor %}
+</ul>
+<h4>Pending Evaluations</h4>
+<ul class="list-group">
+  {% for booking in pending_bookings %}
+  <li class="list-group-item d-flex justify-content-between flex-wrap gap-2">
+    <span>{{ booking.student.username }} — {{ booking.slot.examination.name }}</span>
+    <a href="{{ url_for('examiner.evaluate', booking_id=booking.id) }}">Evaluate</a>
+  </li>
+  {% else %}<li class="list-group-item text-muted">No pending evaluations.</li>{% endfor %}
+</ul>
+{% endblock %}
